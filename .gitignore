@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+
+# Secrets and local credentials
+.env
+credentials.json
+token.json
+
+# Agent output and local state
+drafts/
+digest.md
+.triage_cache.json

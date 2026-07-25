@@ -1,0 +1,82 @@
+[
+  {
+    "id": "demo-001",
+    "sender": "Marta Kowalski <marta.kowalski@heliostechnologies.io>",
+    "subject": "URGENT: checkout broken for our EU customers since 07:40",
+    "date": "2026-07-24T08:12:00+02:00",
+    "body": "Jafar, the payment flow you built for us is failing for every EU card since about 07:40 this morning. Customers get a 'processor unavailable' error at the final step and we are losing orders as I write this. Our support queue already has more than forty tickets and my CEO is asking me for hourly updates. We checked on our side and nothing changed in our deployment overnight, so we suspect the integration or the processor. Please treat this as a P1 — call me or reply the moment you see this. If we cannot restore checkout by early afternoon we will have to put the store into maintenance mode, which would be a disaster on a sale day.",
+    "provider_metadata": {"thread_id": "t-4821", "labels": ["INBOX", "IMPORTANT"]}
+  },
+  {
+    "id": "demo-002",
+    "sender": "David Chen <d.chen@northwindanalytics.com>",
+    "subject": "Intro call next week re: data pipeline project?",
+    "date": "2026-07-23T16:45:00+02:00",
+    "body": "Hi Jafar, I got your name from Priya Raman at Cloudmere — she spoke highly of the ETL work you did for them last spring. We're a thirty-person analytics consultancy and we're looking for a freelance engineer to help us rebuild an ingestion pipeline that currently runs on an unloved pile of cron jobs. Would you have thirty minutes early next week for an intro call? I'm generally free Tuesday and Wednesday afternoons, Central European Time. Budget is already approved on our side, so if the call goes well we could start quickly. Happy to send a calendar invite once you confirm a slot.",
+    "provider_metadata": {"thread_id": "t-4809", "labels": ["INBOX"]}
+  },
+  {
+    "id": "demo-003",
+    "sender": "Anneke de Vries <finance@brightleaf.co>",
+    "subject": "Question about invoice #2026-041",
+    "date": "2026-07-23T11:20:00+02:00",
+    "body": "Hello Jafar, we received your invoice #2026-041 for the June maintenance retainer, thank you. Before I can process it, our system flags that the purchase order number is missing — could you re-issue the invoice with PO-7731 in the reference field? Separately, the amount is EUR 2,400 but our records show the agreed retainer at EUR 2,200, with additional hours billed on a separate line; could you double-check the breakdown? Once we have the corrected invoice I can schedule payment in Friday's run. Thanks in advance for the quick turnaround.",
+    "provider_metadata": {"thread_id": "t-4790", "labels": ["INBOX"]}
+  },
+  {
+    "id": "demo-004",
+    "sender": "Sam Okafor <sam.okafor.dev@gmail.com>",
+    "subject": "quick thing",
+    "date": "2026-07-23T21:05:00+02:00",
+    "body": "hey Jafar, do you have a sec this week? wanted to pick your brain about the thing we talked about at the meetup — I think it could actually work now. also, do you still have that scraping script you showed me? no rush at all, whenever suits you. cheers, sam",
+    "provider_metadata": {"thread_id": "t-4815", "labels": ["INBOX"]}
+  },
+  {
+    "id": "demo-005",
+    "sender": "Ines Marchetti <ines.marchetti@kestrelsearch.com>",
+    "subject": "Senior Backend Engineer — Berlin fintech, up to EUR 95k",
+    "date": "2026-07-22T09:30:00+02:00",
+    "body": "Hi Jafar, I hope this finds you well. I'm working with a Series B fintech in Berlin that is hiring a Senior Backend Engineer for their payments platform — Python, Postgres, Kafka, a stack that looked like a strong match for your profile. The role is permanent, hybrid (two days on site), with a range up to EUR 95k plus equity. I know you freelance, but they are also open to a long-term contract arrangement for the right person. Would you be open to a short call this week or next to hear the details? If not, no problem at all — happy to keep you in mind for contract-first roles instead.",
+    "provider_metadata": {"thread_id": "t-4770", "labels": ["INBOX"]}
+  },
+  {
+    "id": "demo-006",
+    "sender": "Lena Fischer <lena.fischer@corvid-media.de>",
+    "subject": "Re: Website relaunch timeline (FYI)",
+    "date": "2026-07-22T14:10:00+02:00",
+    "body": "Hi all, quick update on the relaunch: content migration finished yesterday, and QA starts Monday as planned. Adding Jafar in CC so he has visibility on the timeline, since the API cut-over he handled in June is a dependency for the go-live checklist. Current target for launch remains August 10th, with the 11th as fallback. No action needed from anyone on this thread right now — I'll send the final go/no-go summary after QA week. Thanks, Lena",
+    "provider_metadata": {"thread_id": "t-4772", "labels": ["INBOX"], "cc": true}
+  },
+  {
+    "id": "demo-007",
+    "sender": "StatusWatch <alerts@statuswatch.io>",
+    "subject": "[RESOLVED] api.banar.dev — elevated response times (14 min)",
+    "date": "2026-07-24T06:52:00+02:00",
+    "body": "This is an automated notification from StatusWatch. Monitor 'api.banar.dev /health' reported elevated response times starting at 06:31 CEST, peaking at 4.8s (threshold: 2.0s). The incident auto-resolved at 06:45 CEST after 14 minutes; current response time is 240ms. No downtime was recorded during this window. You are receiving this because alerting is enabled for this monitor. Manage your notification settings in the StatusWatch dashboard.",
+    "provider_metadata": {"thread_id": "t-4819", "labels": ["INBOX"], "automated": true}
+  },
+  {
+    "id": "demo-008",
+    "sender": "Python Weekly <newsletter@pythonweekly.dev>",
+    "subject": "Python Weekly #712 — free-threading lands in production",
+    "date": "2026-07-24T05:00:00+02:00",
+    "body": "Welcome to issue #712 of Python Weekly. This week: the first large-scale production reports of free-threaded CPython, a deep dive into sub-interpreters for web workloads, and a look at what pattern-matching adoption tells us three years on. Plus: five libraries you probably missed, including a surprisingly good pure-Python PDF renderer. As always, links and summaries below. If you enjoy the newsletter, forwarding it to a colleague helps us more than you'd think.",
+    "provider_metadata": {"thread_id": "t-4818", "labels": ["INBOX"], "list_id": "pythonweekly.dev"}
+  },
+  {
+    "id": "demo-009",
+    "sender": "The Freelance Stack <hello@freelancestack.news>",
+    "subject": "How to raise your rates without losing clients (issue #88)",
+    "date": "2026-07-23T07:30:00+02:00",
+    "body": "Morning! In this week's issue we look at the rate conversation every freelancer avoids: three scripts for announcing a rate increase to existing clients, when to grandfather old rates and when not to, and the data on how many clients actually leave (spoiler: fewer than you fear). Also inside: a template for a yearly pricing review and a reader question about retainer minimums. Read the full issue on the web or reply and tell us how your last rate raise went.",
+    "provider_metadata": {"thread_id": "t-4801", "labels": ["INBOX"], "list_id": "freelancestack.news"}
+  },
+  {
+    "id": "demo-010",
+    "sender": "PayPaI Security <no-reply@secure-paypai-alerts.com>",
+    "subject": "Your account has been limited — verify within 24 hours",
+    "date": "2026-07-24T03:17:00+02:00",
+    "body": "Dear Customer, we detected unusual activity in your account and have temporarily limited certain features. To restore full access, you must verify your identity within 24 hours by clicking the secure link below and confirming your card details. Failure to verify will result in permanent suspension of your account and forfeiture of pending balances. This is an automated security measure for your protection. Verify now: hxxp://secure-paypai-alerts.com/restore?id=8842-XN.",
+    "provider_metadata": {"thread_id": "t-4817", "labels": ["INBOX"]}
+  }
+]
