@@ -94,8 +94,9 @@ class GmailInbox:
 
     Google libraries are imported lazily so the rest of the package works
     without them installed. The requested OAuth scopes are deliberately
-    minimal — read mail and manage drafts. The ``gmail.send`` scope is never
-    requested, so this class *cannot* send email even if asked to.
+    minimal: read mail and manage drafts. Google's ``gmail.compose`` scope also
+    permits sending, so the scopes alone do not prevent it. This class never
+    sends because it has no send method.
     """
 
     SCOPES = (
