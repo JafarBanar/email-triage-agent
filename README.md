@@ -1,18 +1,20 @@
 # email-triage-agent
 
-An AI agent that reads your inbox so you only have to answer the mail that matters. It classifies, drafts, and summarizes — and by design it can never hit send.
+An AI agent that triages your inbox with Claude: it classifies messages, drafts replies and writes a daily digest. It has no code that sends email.
 
 ## The problem
 
-Knowledge workers lose an hour or more a day deciding what in their inbox deserves attention, and the expensive part is not answering email — it's the constant re-reading and re-prioritizing. Fully automated email tools solve this by sending mail on your behalf, which is exactly the failure mode nobody can afford with clients. This project takes the other trade: the agent does all the reading and all the drafting, and a human makes every irreversible decision.
+Deciding what in an inbox needs attention means re-reading and re-prioritizing the same mail. Tools that send on your behalf are risky with clients, so here the agent reads and drafts, and a human sends.
 
 ## What it does
 
 - **Classifies** every message into `urgent` / `needs_reply` / `fyi` / `newsletter` / `spam` with a 1–5 priority, a one-line rationale, and a suggested next action — one structured Claude call per email, validated against a Pydantic schema.
 - **Drafts replies** for messages that need one. Drafts match the sender's language and tone, stay concise, never invent facts or commitments, and leave `[BRACKETED PLACEHOLDERS]` for anything only you can know.
 - **Builds a daily digest** in Markdown, grouped by category and sorted by priority.
-- **Works against two backends**: a bundled demo inbox (JSON fixture, drafts written as local `.md` files) and Gmail (read-only + drafts-only OAuth scopes).
+- **Works against two backends**: a bundled demo inbox (JSON fixture, drafts written as local `.md` files) and Gmail (`gmail.readonly` and `gmail.compose` OAuth scopes).
 - **Caches results** in `.triage_cache.json`, so the digest can be rebuilt without re-spending API calls.
+
+Example output (rows grouped by category here; the CLI prints them newest first):
 
 ```text
 $ python -m email_triage run --demo --draft-replies
@@ -60,15 +62,15 @@ And the top of the generated `digest.md`:
 
 ## Safety model
 
-The agent **never sends email**. This is enforced structurally, not by prompt:
+The agent **never sends email**. This depends on the code, not on the prompt:
 
-1. **No send code path.** The inbox interface (`email_triage/providers.py`) exposes exactly two operations: `list_messages` and `create_draft`. There is no send function anywhere in the codebase for a bug — or a model — to reach.
-2. **Minimal OAuth scopes.** The Gmail provider requests only `gmail.readonly` and `gmail.compose` (drafts). The `gmail.send` scope is never requested, so Google's own authorization layer would reject a send attempt even if one existed.
-3. **Human in the loop.** Every draft lands where you review it — a local Markdown file in demo mode, your Gmail Drafts folder in Gmail mode. You edit, send, or delete. Anything the model can't know is left as a `[BRACKETED PLACEHOLDER]` rather than guessed.
+1. **No send code path.** The inbox interface (`email_triage/providers.py`) exposes exactly two operations: `list_messages` and `create_draft`. There is no send function in the codebase for a bug or a model to reach.
+2. **OAuth scopes.** The Gmail provider requests `gmail.readonly` and `gmail.compose`. Note that Google's `gmail.compose` scope also permits sending, so the token itself does not prevent it. The guarantee comes from the missing send call.
+3. **Human in the loop.** Every draft lands where you review it: a local Markdown file in demo mode, your Gmail Drafts folder in Gmail mode. You edit, send, or delete. Anything the model can't know is left as a `[BRACKETED PLACEHOLDER]` rather than guessed.
 
 ## Quickstart
 
-Demo mode needs a Python 3.10+ environment and an Anthropic API key — nothing else:
+Demo mode needs a Python 3.10+ environment and an Anthropic API key:
 
 ```bash
 pip install -r requirements.txt
@@ -100,13 +102,13 @@ One-time setup, roughly five minutes:
    python -m email_triage run --gmail
    ```
 
-   Your browser opens; sign in and grant the two requested scopes (read mail, manage drafts). The token is cached in `token.json`. Both `credentials.json` and `token.json` are gitignored.
+   Your browser opens; sign in and grant the two requested scopes (`gmail.readonly` and `gmail.compose`). The token is cached in `token.json`. Both `credentials.json` and `token.json` are gitignored.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    subgraph providers["Inbox providers (read + draft only)"]
+    subgraph providers["Inbox providers (read + create draft)"]
         demo["DemoInbox<br/>JSON fixture"]
         gmail["GmailInbox<br/>readonly + compose scopes"]
     end
@@ -137,7 +139,7 @@ email-triage-agent/
 │   ├── reply.py             # reply drafting (drafts only, never sent)
 │   └── digest.py            # Markdown digest builder
 ├── examples/
-│   └── sample_inbox.json    # 10 realistic demo emails
+│   └── sample_inbox.json    # 10 demo emails
 ├── requirements.txt         # anthropic, pydantic
 ├── requirements-gmail.txt   # optional Google API dependencies
 ├── .env.example
@@ -159,10 +161,10 @@ email-triage-agent/
 
 Notes on behavior:
 
-- Replies are drafted for both `needs_reply` and `urgent` messages — an escalation is precisely the mail you want a head start on. Adjust `REPLY_CATEGORIES` in `email_triage/reply.py` to change this.
+- Replies are drafted for both `needs_reply` and `urgent` messages. Adjust `REPLY_CATEGORIES` in `email_triage/reply.py` to change this.
 - `python -m email_triage digest` rebuilds the digest from `.triage_cache.json` without any API calls.
 - API failures exit non-zero with a specific message (rate limit, connectivity, or API error), so the tool is safe to run from cron or a scheduler.
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Copyright (c) 2026 Jafar Banar.
+MIT, see [LICENSE](LICENSE). Copyright (c) 2026 Jafar Banar.
